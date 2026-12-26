@@ -1,0 +1,34 @@
+{
+  "name": "github-ai-agent",
+  "version": "1.0.0",
+  "description": "Servidor MCP que le permite a un agente de IA operar GitHub en lenguaje natural",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lucas Andres",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/server.ts",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "lint": "biome lint src tests scripts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "inspector": "npm run build && npx -y @modelcontextprotocol/inspector node dist/server.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@octokit/rest": "^22.0.1",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
